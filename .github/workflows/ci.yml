@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-sarif:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run full test suite
+        run: pytest -v
+      - name: Verify offline CLI demo & OASIS SARIF 2.1.0 output
+        run: |
+          donor-shield demo --examples-dir examples --format sarif -o demo.sarif
+          python -c "import json; d=json.load(open('demo.sarif')); assert d['version']=='2.1.0' and len(d['runs'][0]['results'])>=10"

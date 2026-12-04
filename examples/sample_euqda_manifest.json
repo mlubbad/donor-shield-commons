@@ -1,0 +1,44 @@
+{
+  "schema": "euqda-dependency-manifest/v0.1",
+  "note": "Anonymized illustrative WANA grassroots humanitarian relief stack demonstrating passive Euqda mapping -> active Donor-Shield Commons remediation.",
+  "organization": "Example Border Relief Collective (Anonymized)",
+  "region": "WANA / Turkiye",
+  "dependencies": [
+    {
+      "name": "primary-donation-gateway",
+      "role": "payment",
+      "provider": "Stripe + WooCommerce",
+      "endpoint": "https://donate.example-relief.org/emergency",
+      "criticality": "critical",
+      "has_failover": false,
+      "continuous_audit": false
+    },
+    {
+      "name": "authoritative-dns",
+      "role": "dns",
+      "provider": "Single Registrar DNS",
+      "endpoint": "ns1.example-registrar.net",
+      "criticality": "critical",
+      "has_failover": false,
+      "continuous_audit": false
+    },
+    {
+      "name": "campaign-retargeting-pixel",
+      "role": "marketing",
+      "provider": "Meta Pixel",
+      "endpoint": "https://connect.facebook.net/en_US/fbevents.js",
+      "criticality": "low",
+      "has_failover": true,
+      "continuous_audit": false
+    },
+    {
+      "name": "donor-receipt-smtp",
+      "role": "email",
+      "provider": "Self-hosted Postfix + Mailgun Relay",
+      "endpoint": "smtp.example-relief.org",
+      "criticality": "high",
+      "has_failover": true,
+      "continuous_audit": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Winter Emergency Appeal - Anonymized Donation Checkout Fixture</title>
+  <!-- Authorized dynamic payment SDK -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <!-- Risk 1: Unhashed third-party UI script loaded on checkout -->
+  <script src="https://cdn.example-widgets.net/counter-v2.js"></script>
+  <!-- Risk 2: Ad tracker loaded directly on payment page -->
+  <script src="https://connect.facebook.net/en_US/fbevents.js"></script>
+  <!-- Risk 3: Plain HTTP legacy script -->
+  <script src="http://legacy-cdn.example-partner.org/banner.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Emergency Food Basket Appeal</h1>
+    <form method="post" action="https://donate.example-relief.org/process">
+      <label for="amount">Donation Amount (USD)</label>
+      <input id="amount" name="amount" type="number" value="50">
+      <!-- Risk 4: Raw card field directly in charity HTML instead of Stripe Elements iframe -->
+      <label for="card_number">Card Number</label>
+      <input id="card_number" name="card_number" autocomplete="cc-number" type="text">
+      <button type="submit">Donate Now</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donor-Shield Commons | Open Active Security &amp; AI-Inbox Clinics for Grassroots NGOs</title>
+  <meta name="description" content="Apache-2.0 active security scanner, PCI-DSS v4.0 checkout auditor, afternoon AI-inbox audit kit, and multilingual clinic playbooks for small humanitarian NGOs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f4f3;
+      --surface: #ffffff;
+      --surface-subtle: #f7f9f8;
+      --surface-active: #eaf0ee;
+      --border: rgba(20, 26, 29, 0.11);
+      --border-strong: rgba(20, 26, 29, 0.22);
+      --ink-1: #141a1d;
+      --ink-2: #313e44;
+      --ink-3: #3d4c53;
+      --accent: #084f49;
+      --accent-hover: #063d38;
+      --accent-soft: #e6f2f0;
+      --crit: #b42318;
+      --crit-bg: #fdecea;
+      --high: #9a5b13;
+      --high-bg: #fef3e6;
+      --med: #1d4e89;
+      --med-bg: #edf3fa;
+      --pass: #166534;
+      --pass-bg: #e9f6ee;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: "Readex Pro", "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --radius-panel: 14px;
+      --radius-card: 10px;
+      --radius-ctrl: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+      line-height: 1.72;
+      letter-spacing: 0 !important;
+    }
+    html[dir="rtl"] * {
+      letter-spacing: 0 !important;
+    }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3 {
+      line-height: 1.38;
+      font-weight: 500;
+    }
+    html[dir="rtl"] .kicker {
+      font-family: var(--font-ar);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    p { margin: 0; color: var(--ink-2); }
+    a { color: var(--accent); text-decoration: none; }
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+    button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .tnum { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+    .ltr-token { unicode-bidi: isolate; font-family: var(--font-mono); font-size: 0.9em; }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(242, 244, 243, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--ink-1);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 140ms var(--ease);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-ctrl);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-1);
+      border-color: var(--border-strong);
+    }
+    @media (hover: hover) {
+      a:hover { text-decoration: underline; }
+      .brand:hover, .btn:hover, .nav-links a:hover { text-decoration: none; }
+      .nav-links a:hover { color: var(--ink-1); }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-secondary:hover { background: var(--surface-subtle); }
+    }
+    .btn-sm { padding: 8px 12px; font-size: 13px; }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+    section { padding-block: 44px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      max-width: 68ch;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Hero Asymmetric Split */
+    .hero {
+      padding-top: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.3vw, 40px);
+      line-height: 1.18;
+      letter-spacing: normal;
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+      max-width: 56ch;
+    }
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .hero-meta strong {
+      color: var(--ink-1);
+      font-weight: 500;
+    }
+
+    /* Hero CLI + Attestation Sheet Preview */
+    .ledger-preview {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(20, 26, 29, 0.04);
+    }
+    .ledger-bar {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .cmd-box {
+      background: #141a1d;
+      color: #eef4f2;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      padding: 16px;
+      border-radius: 0;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin: 0;
+    }
+    .cmd-box .dim { color: #b4c6cd; }
+    .cmd-box .ok { color: #86ebb8; }
+    .cmd-box .crit { color: #ffa69e; }
+    .cmd-box .high { color: #fbd088; }
+    .ledger-body { padding: 0; }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .mini-stat {
+      padding: 12px 16px;
+      border-inline-end: 1px solid var(--border);
+    }
+    .mini-stat:last-child { border-inline-end: 0; }
+    .mini-stat .num {
+      display: block;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      color: var(--ink-1);
+    }
+    .mini-stat .lbl {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* Workbench Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      border-radius: var(--radius-ctrl);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Findings Ledger */
+    .findings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .finding-row {
+      border: 1px solid var(--border);
+      border-inline-start: 3px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .finding-row.sev-critical { border-inline-start-color: var(--crit); }
+    .finding-row.sev-high { border-inline-start-color: var(--high); }
+    .finding-row.sev-medium { border-inline-start-color: var(--med); }
+    .finding-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .finding-id-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rule-stamp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-active);
+      color: var(--accent);
+      unicode-bidi: isolate;
+    }
+    .sev-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 5px;
+      unicode-bidi: isolate;
+    }
+    .sev-tag.critical { background: var(--crit-bg); color: var(--crit); }
+    .sev-tag.high { background: var(--high-bg); color: var(--high); }
+    .sev-tag.medium { background: var(--med-bg); color: var(--med); }
+    .sev-tag.pass { background: var(--pass-bg); color: var(--pass); }
+    .finding-loc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      unicode-bidi: isolate;
+    }
+    .finding-msg {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-1);
+      margin-bottom: 6px;
+    }
+    .finding-fix {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+    }
+    .finding-fix strong { color: var(--accent); font-weight: 500; }
+
+    /* Offline Browser Inspector */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .inspector-textarea {
+      width: 100%;
+      min-height: 250px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-1);
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+    .lock-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-ctrl);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Bridge Diagram & Playbooks */
+    .bridge-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+    }
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .playbook-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .playbook-card h3 { font-size: 16px; line-height: 1.35; }
+    .playbook-card ul {
+      margin: 0;
+      padding-inline-start: 18px;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Governance & Manifesto */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .essay-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    .gov-list {
+      margin: 12px 0 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .inspector-grid, .two-col { grid-template-columns: 1fr; }
+      .playbook-grid { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: repeat(2, 1fr); }
+      .mini-stat:nth-child(2n) { border-inline-end: 0; }
+      .mini-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .nav-links { display: none; }
+      .topbar-inner { padding: 8px 16px; gap: 8px; }
+      .brand span:last-child { font-size: 14px; }
+      .container { padding-inline: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span>Donor-Shield Commons</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workbench" data-i18n="nav_workbench">Audit workbench</a>
+        <a href="#inspector" data-i18n="nav_inspector">Offline inspector</a>
+        <a href="#bridge" data-i18n="nav_bridge">Euqda bridge</a>
+        <a href="#playbooks" data-i18n="nav_playbooks">Playbooks</a>
+        <a href="#manifesto" data-i18n="nav_manifesto">Field manifesto</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/mlubbad/donor-shield-commons" target="_blank" rel="noopener" data-i18n="nav_repo">GitHub repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker" data-i18n="hero_kicker">v0.1.0-alpha / Apache-2.0 / Zero telemetry</span>
+          <h1 data-i18n="hero_title">Active open security clinics for grassroots humanitarian NGOs</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Small charities should not have to pay $30,000 for an annual compliance PDF or wait until an emergency relief campaign leaks donor data. Run one zero-dependency CLI to verify donation stacks, PCI-DSS v4.0 checkout scripts, AI inbox workflows, and silent drift in ten minutes.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#inspector" data-i18n="cta_try">Run offline browser audit</a>
+            <button type="button" class="btn btn-secondary" id="btn-download-sarif-hero" data-i18n="cta_sarif">Download sample SARIF 2.1.0</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong class="tnum">24</strong> <span data-i18n="meta_rules">open audit rules</span></span>
+            <span><strong class="tnum">0</strong> <span data-i18n="meta_deps">runtime dependencies</span></span>
+            <span><strong class="tnum">8</strong> <span data-i18n="meta_ngos">NGO deployments informing rules</span></span>
+          </div>
+        </div>
+
+        <div class="ledger-preview" aria-label="CLI Audit Preview">
+          <div class="ledger-bar">
+            <span>donor-shield demo --format sarif</span>
+            <span class="tnum">Python 3.9+ / OASIS SARIF 2.1.0</span>
+          </div>
+          <div class="ledger-body">
+            <div class="cmd-box"><span class="dim">$</span> python3 -m donor_shield demo --examples-dir examples
+<span class="dim">Target: anonymized-relief-portal (checkout + AI inbox + Euqda)</span>
+<span class="crit">[CRITICAL]</span> DSC-AI-001  Untrusted email_body injected into system_prompt
+<span class="crit">[CRITICAL]</span> DSC-AI-003  Hardcoded API credential in n8n workflow JSON
+<span class="crit">[CRITICAL]</span> DSC-PCI-003 Raw card_number input outside payment iframe
+<span class="crit">[CRITICAL]</span> DSC-EUQ-001 Single-point-of-failure DNS &amp; Stripe gateway
+<span class="high">[HIGH    ]</span> DSC-AI-002  stripe_refund &amp; send_email lack human approval
+<span class="high">[HIGH    ]</span> DSC-AI-004  Unredacted donor IBAN + TR TC Kimlik in log
+<span class="ok">[PASS    ]</span> 18/18 pytest verification checks green in 0.77s</div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span class="num tnum" style="color:var(--crit)">6</span><span class="lbl" data-i18n="stat_crit">Critical caught</span></div>
+              <div class="mini-stat"><span class="num tnum" style="color:var(--high)">8</span><span class="lbl" data-i18n="stat_high">High caught</span></div>
+              <div class="mini-stat"><span class="num tnum" style="color:var(--med)">4</span><span class="lbl" data-i18n="stat_med">Medium caught</span></div>
+              <div class="mini-stat"><span class="num tnum" style="color:var(--pass)"><bdi>18/18</bdi></span><span class="lbl" data-i18n="stat_tests">Tests passing</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 1: Anonymized Humanitarian Portal Audit Workbench -->
+    <section id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="wb_kicker">Clinic audit output / Anonymized relief portal</span>
+            <h2 data-i18n="wb_title">Inspect real clinic findings and plain-language fixes</h2>
+            <p class="section-sub" data-i18n="wb_sub">Generated directly by the Donor-Shield Commons CLI across a realistic anonymized emergency appeal checkout, shared AI inbox workflow, and Euqda dependency manifest. Every finding maps to an open rule ID and a 10-minute remediation.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="filter-group" id="layer-filters" role="group" aria-label="Filter by audit layer">
+              <button type="button" class="filter-btn active" data-layer="all" data-i18n="f_all">All layers (11)</button>
+              <button type="button" class="filter-btn" data-layer="ai-inbox-guard" data-i18n="f_ai">AI inbox guard</button>
+              <button type="button" class="filter-btn" data-layer="pci-dss-v4" data-i18n="f_pci">PCI-DSS v4.0</button>
+              <button type="button" class="filter-btn" data-layer="euqda-remediation" data-i18n="f_euqda">Euqda bridge</button>
+              <button type="button" class="filter-btn" data-layer="dns-email" data-i18n="f_dns">DNS &amp; TLS</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="finding-loc tnum" id="visible-count">11 findings shown</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-download-sarif-wb" data-i18n="wb_dl">Export OASIS SARIF 2.1.0</button>
+            </div>
+          </div>
+          <div class="findings-list" id="findings-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moment 2: Offline Client-Side Browser Inspector -->
+    <section id="inspector" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="ins_kicker">Local browser verification / Runs offline</span>
+            <h2 data-i18n="ins_title">Audit your AI workflow JSON or checkout HTML locally</h2>
+            <p class="section-sub" data-i18n="ins_sub">Everything runs inside your browser tab with zero network requests and zero data stored. Paste an exported n8n, Zapier, or MCP JSON file or a donation checkout HTML page to catch prompt injection, unbounded refund permissions, donor PII (IBAN / Turkish TC Kimlik / card), missing SRI hashes, and compute a SHA-256 lockfile hash.</p>
+          </div>
+        </div>
+
+        <div class="panel inspector-grid">
+          <div>
+            <div class="filter-group" style="margin-bottom:10px;">
+              <button type="button" class="filter-btn active" id="load-ai-fixture" data-i18n="btn_load_ai">Load AI inbox fixture</button>
+              <button type="button" class="filter-btn" id="load-checkout-fixture" data-i18n="btn_load_chk">Load checkout HTML fixture</button>
+              <button type="button" class="filter-btn" id="load-safe-fixture" data-i18n="btn_load_safe">Load hardened config</button>
+            </div>
+            <textarea id="inspector-input" class="inspector-textarea" aria-label="Paste JSON workflow or HTML checkout snapshot"></textarea>
+            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" id="run-browser-audit" data-i18n="btn_run_audit">Run client-side audit</button>
+              <span class="finding-loc" data-i18n="ins_privacy">Private: never leaves your browser</span>
+            </div>
+            <div class="lock-bar" id="sha-lock-out">donor-shield.lock.json SHA-256: computing...</div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="font-size:15px;" data-i18n="ins_res_title">Live browser audit findings</h3>
+              <span class="sev-tag pass tnum" id="ins-score-pill">Score: 0/100</span>
+            </div>
+            <div class="findings-list" id="inspector-results"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Euqda -> Donor-Shield Bridge Architecture -->
+    <section id="bridge" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="br_kicker">Mozilla Cohort Continuity / Passive Visibility to Active Defense</span>
+            <h2 data-i18n="br_title">How Donor-Shield Commons builds on 2026 Fellow Ammara Yasin's Euqda</h2>
+            <p class="section-sub" data-i18n="br_sub">Euqda (SMEX, 2026 Mozilla Fellowship) maps hidden digital infrastructure dependencies for WANA civil society. Donor-Shield Commons consumes those dependency manifests and converts them into executable active security checks, SHA-256 drift lockfiles, and multilingual local volunteer clinic runbooks.</p>
+          </div>
+        </div>
+        <div class="bridge-box">
+          <svg viewBox="0 0 960 210" width="100%" role="img" aria-label="Architecture diagram showing Euqda passive dependency mapping flowing into Donor-Shield Commons active checks and SARIF clinic outputs">
+            <rect x="12" y="28" width="256" height="154" rx="10" fill="#f7f9f8" stroke="#141a1d" stroke-opacity="0.22" />
+            <text x="30" y="56" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0b5e56">LAYER 1 / PASSIVE MAP (2026)</text>
+            <text x="30" y="82" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#141a1d">Euqda Dependency Map</text>
+            <text x="30" y="108" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• Maps WANA NGO hosting &amp; DNS</text>
+            <text x="30" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• Surfaces hidden payment &amp; trackers</text>
+            <text x="30" y="148" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• Exports dependency JSON manifest</text>
+
+            <path d="M276 105 L336 105" stroke="#0b5e56" stroke-width="2" fill="none" />
+            <polygon points="336,100 346,105 336,110" fill="#0b5e56" />
+
+            <rect x="352" y="16" width="268" height="178" rx="10" fill="#e6f2f0" stroke="#0b5e56" stroke-width="1.5" />
+            <text x="370" y="44" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0b5e56">LAYER 2 / ACTIVE ENGINE (2027)</text>
+            <text x="370" y="70" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#141a1d">Donor-Shield Commons CLI</text>
+            <text x="370" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="#141a1d">donor-shield euqda manifest.json</text>
+            <text x="370" y="118" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• Donation TLS, HSTS, DMARC, .env</text>
+            <text x="370" y="138" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• PCI-DSS v4.0 Req 6.4.3 script SRI</text>
+            <text x="370" y="158" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• AI-Inbox prompt &amp; PII + SHA-256 lock</text>
+
+            <path d="M628 105 L686 105" stroke="#0b5e56" stroke-width="2" fill="none" />
+            <polygon points="686,100 696,105 686,110" fill="#0b5e56" />
+
+            <rect x="702" y="28" width="246" height="154" rx="10" fill="#ffffff" stroke="#141a1d" stroke-opacity="0.22" />
+            <text x="720" y="56" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0b5e56">LAYER 3 / PUBLIC LIBRARY</text>
+            <text x="720" y="82" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="600" fill="#141a1d">Verifiable Local Clinics</text>
+            <text x="720" y="108" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• OASIS SARIF 2.1.0 for grantmakers</text>
+            <text x="720" y="128" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• AR / TR / EN 15-min playbooks</text>
+            <text x="720" y="148" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#3f4d54">• 6-NGO Community Governance Circle</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trilingual Playbooks -->
+    <section id="playbooks" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" data-i18n="pb_kicker">Plain-Language Remediation / Arabic, Turkish, English</span>
+            <h2 data-i18n="pb_title">Clinic playbooks built for midnight relief operations</h2>
+            <p class="section-sub" data-i18n="pb_sub">Written without enterprise jargon so a charity coordinator or local volunteer can apply fixes in 15 minutes without disabling live donations.</p>
+          </div>
+        </div>
+        <div class="playbook-grid">
+          <article class="playbook-card">
+            <span class="rule-stamp">DSC-PAY / DSC-PCI</span>
+            <h3 data-i18n="pb1_t">15-minute donation stack hardening</h3>
+            <ul>
+              <li data-i18n="pb1_1">Block .env, .git, and .sql backup paths in Nginx or Cloudflare before any campaign launch.</li>
+              <li data-i18n="pb1_2">Verify Stripe, PayPal, and iyzico webhook signatures over the raw body before crediting donations.</li>
+              <li data-i18n="pb1_3">Strip ad pixels from /donate and stay inside SAQ-A hosted payment iframes (PCI-DSS v4.0 Req 6.4.3).</li>
+            </ul>
+          </article>
+          <article class="playbook-card">
+            <span class="rule-stamp">DSC-AI-001..006</span>
+            <h3 data-i18n="pb2_t">One-afternoon AI inbox audit</h3>
+            <ul>
+              <li data-i18n="pb2_1">Never interpolate raw incoming email bodies directly into privileged AI system prompts.</li>
+              <li data-i18n="pb2_2">Switch inbox agents to draft-only or explicit human approval before refunds or outgoing emails.</li>
+              <li data-i18n="pb2_3">Redact IBANs and Turkish TC Kimlik IDs before external LLM calls, and lock hashes in donor-shield.lock.json.</li>
+            </ul>
+          </article>
+          <article class="playbook-card">
+            <span class="rule-stamp">DSC-DNS / CLINIC</span>
+            <h3 data-i18n="pb3_t">Anti-spoofing DNS &amp; local volunteer clinics</h3>
+            <ul>
+              <li data-i18n="pb3_1">Replace permissive SPF (+all/?all) with -all and step DMARC from p=none to p=quarantine/reject.</li>
+              <li data-i18n="pb3_2">Run 2-hour local clinics on each charity's own laptop so zero findings leave their custody.</li>
+              <li data-i18n="pb3_3">Archive open SARIF 2.1.0 attestations to replace $30,000 commercial compliance PDFs.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Manifesto & Governance -->
+    <section id="manifesto" style="border-top:1px solid var(--border);">
+      <div class="container two-col">
+        <article class="panel">
+          <span class="kicker" data-i18n="man_kicker">Field Manifesto / Istanbul, December 2026</span>
+          <h2 style="font-size:22px;margin-bottom:14px;" data-i18n="man_title">Why grassroots charities shouldn't pay $30,000 for a security PDF</h2>
+          <div class="essay-body">
+            <p data-i18n="man_p1">At two in the morning during an emergency relief appeal, a six-person charity does not have a security operations center. It runs WordPress, WooCommerce or GiveWP, Stripe webhooks, shared email inboxes, and now an untested AI triage workflow on a tight budget while holding real donor payment metadata and displaced-family records.</p>
+            <p data-i18n="man_p2">Commercial security consultancies quote $25,000 to $50,000 for annual penetration tests and 90-page English compliance PDFs that grassroots teams cannot pay and rarely know how to apply. One exposed backup, missing DMARC record, or prompt-injected inbox assistant halts aid mid-appeal.</p>
+            <p data-i18n="man_p3">Donor-Shield Commons treats basic operational defense for small civil-society groups as shared public infrastructure: zero-dependency Apache-2.0 scanning, afternoon AI-workflow verification, machine-readable SARIF 2.1.0 attestations, and local multilingual volunteer clinics governed jointly with the organizations carrying the risk.</p>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <span class="kicker" data-i18n="gov_kicker">Who holds the power / Community Governance</span>
+          <h2 style="font-size:20px;" data-i18n="gov_title">Built as a public commons, not a vendor funnel</h2>
+          <ul class="gov-list">
+            <li data-i18n="gov_1"><strong>Permanent Apache-2.0 license:</strong> All core scanners, SARIF rules, AI-inbox checks, and AR/TR/EN playbooks remain free and independently runnable forever.</li>
+            <li data-i18n="gov_2"><strong>6-NGO Advisory Circle:</strong> Grassroots humanitarian and education organizations set quarterly threat priorities and verify plain-language clarity.</li>
+            <li data-i18n="gov_3"><strong>Zero data harvesting:</strong> Audits execute locally on charity hardware with automatic PII masking in logs.</li>
+            <li data-i18n="gov_4"><strong>Neutral stewardship handover:</strong> Designed to transition to a neutral civil-society fiscal steward with five community maintainers at v1.0.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+      <div class="container footer-inner">
+        <span data-i18n="ft_left">Donor-Shield Commons v0.1.0-alpha / Apache-2.0 Open Public Infrastructure / Zero Telemetry</span>
+        <span><bdi class="ltr-token"><a href="https://github.com/mlubbad/donor-shield-commons" target="_blank" rel="noopener">github.com/mlubbad/donor-shield-commons</a></bdi></span>
+      </div>
+  </footer>
+
+  <script>
+    const SAMPLE_FINDINGS = [
+      {
+        rule_id: "DSC-AI-001", layer: "ai-inbox-guard", severity: "critical",
+        location: "n8n-donor-triage.json ($.system_prompt)",
+        en: { msg: "Untrusted incoming email body is interpolated directly into an AI system prompt.", fix: "Isolate incoming email text as untrusted data, validate JSON output schema, and disable financial tools on untrusted inbox turns." },
+        ar: { msg: "دمج نص البريد الوارد غير الموثوق مباشرة داخل موجّه النظام لمساعد الذكاء الاصطناعي.", fix: "اعزل نص البريد الوارد كبيانات غير موثوقة، وعطّل أدوات الاسترداد والإرسال التلقائي أثناء معالجة رسائل المتبرعين." },
+        tr: { msg: "Güvenilmeyen gelen e-posta metni doğrudan yapay zeka sistem komutuna ekleniyor.", fix: "Gelen e-posta gövdesini izole veri bloğuna alın ve finansal araç çağrılarını insan onayına bağlayın." }
+      },
+      {
+        rule_id: "DSC-AI-003", layer: "ai-inbox-guard", severity: "critical",
+        location: "n8n-donor-triage.json ($.credentials)",
+        en: { msg: "Hardcoded API bearer token found inside exported AI workflow JSON.", fix: "Rotate the credential immediately and inject secrets strictly through encrypted environment variables." },
+        ar: { msg: "وجود مفتاح واجهة برمجية مكتوب صراحة داخل ملف إعدادات سير عمل الذكاء الاصطناعي.", fix: "أعد تدوير المفتاح فوراً وانقل جميع المفاتيح السرية إلى متغيرات بيئة مشفّرة." },
+        tr: { msg: "Dışa aktarılan yapay zeka iş akışı JSON dosyasında sabit kodlanmış API anahtarı bulundu.", fix: "Anahtarı hemen yenileyin ve gizli bilgileri yalnızca şifreli ortam değişkenlerinden yükleyin." }
+      },
+      {
+        rule_id: "DSC-PCI-003", layer: "pci-dss-v4", severity: "critical",
+        location: "donate.example-relief.org/emergency",
+        en: { msg: "Raw card_number input field rendered directly in charity HTML instead of a hosted payment iframe.", fix: "Replace raw card inputs with Stripe Elements, PayPal Hosted Fields, or iyzico Hosted Checkout to remain inside SAQ-A." },
+        ar: { msg: "وجود حقل رقم بطاقة مصرفية مباشر داخل صفحة الموقع بدلاً من إطار مزوّد الدفع المعزول.", fix: "استبدل الحقول المباشرة بإطار Stripe Elements أو iyzico Hosted Checkout للبقاء ضمن نطاق SAQ-A الآمن." },
+        tr: { msg: "Kart numarası alanı barındırılan ödeme iframe'i yerine doğrudan bağış HTML formunda yer alıyor.", fix: "SAQ-A kapsamında kalmak için Stripe Elements veya iyzico Hosted Checkout bileşenine geçin." }
+      },
+      {
+        rule_id: "DSC-EUQ-001", layer: "euqda-remediation", severity: "critical",
+        location: "euqda-manifest.json :: primary-donation-gateway & DNS",
+        en: { msg: "Critical payment gateway and authoritative DNS rely on single providers with zero tested failover.", fix: "Configure a secondary donation gateway link and exported secondary DNS zone with a 15-minute switchover card." },
+        ar: { msg: "اعتماد بوابة التبرع الرئيسية ونظام أسماء النطاقات على مزوّد وحيد دون خطة بديلة مختبرة.", fix: "جهّز بوابة تبرع احتياطية ونسخة نطاق DNS ثانوية مع بطاقة تحويل طوارئ تُنفّذ خلال 15 دقيقة." },
+        tr: { msg: "Kritik ödeme ağ geçidi ve DNS hizmeti yedeksiz tek sağlayıcıya bağlı.", fix: "İkincil bağış bağlantısı ve yedek DNS bölgesi hazırlayıp 15 dakikalık geçiş kartı oluşturun." }
+      },
+      {
+        rule_id: "DSC-PCI-002", layer: "pci-dss-v4", severity: "critical",
+        location: "donate.example-relief.org -> http://legacy-cdn.example-partner.org/banner.js",
+        en: { msg: "Donation checkout loads an external script over unencrypted HTTP.", fix: "Remove non-essential partner scripts from checkout pages and serve required assets strictly over HTTPS." },
+        ar: { msg: "صفحة إتمام التبرع تحمّل نصاً برمجياً خارجياً عبر بروتوكول HTTP غير المشفّر.", fix: "أزل النصوص غير الضرورية عن صفحة الدفع وقدّم الأصول المعتمدة حصراً عبر HTTPS." },
+        tr: { msg: "Bağış ödeme sayfası şifresiz HTTP üzerinden harici bir betik yüklüyor.", fix: "Gereksiz betikleri ödeme sayfasından kaldırın ve tüm varlıkları yalnızca HTTPS ile sunun." }
+      },
+      {
+        rule_id: "DSC-AI-002", layer: "ai-inbox-guard", severity: "high",
+        location: "n8n-donor-triage.json (tools: stripe_refund, send_email)",
+        en: { msg: "AI assistant holds direct stripe_refund and send_email tools with no human approval gate.", fix: "Switch workflow to draft_only: true or require explicit human_approval: true before any refund or outbound message." },
+        ar: { msg: "يمتلك الوكيل صلاحيات مباشرة لاسترداد المدفوعات وإرسال البريد دون بوابة موافقة بشرية.", fix: "فعّل وضع المسودات فقط أو اشترط موافقة بشرية صريحة قبل أي عملية استرداد أو إرسال خارجي." },
+        tr: { msg: "Yapay zeka asistanı insan onayı olmadan doğrudan iade ve e-posta gönderme araçlarına erişiyor.", fix: "İş akışını yalnızca taslak moduna alın veya tüm finansal/e-posta eylemlerine insan onayı ekleyin." }
+      },
+      {
+        rule_id: "DSC-AI-004", layer: "ai-inbox-guard", severity: "high",
+        location: "n8n-donor-triage.json (sample_context_log)",
+        en: { msg: "Unredacted beneficiary IBAN and validated Turkish TC Kimlik ID detected in AI context log.", fix: "Strip IBANs, national IDs, and card numbers locally before sending support tickets to cloud LLM APIs." },
+        ar: { msg: "رصد رقم حساب IBAN ورقم هوية تركي TC Kimlik غير محجوبين داخل سياق الوكيل.", fix: "احجب أرقام الحسابات والهويات الوطنية محلياً قبل إرسال التذاكر إلى واجهات النماذج السحابية." },
+        tr: { msg: "Yapay zeka günlüklerinde maskelenmemiş IBAN ve geçerli T.C. Kimlik Numarası tespit edildi.", fix: "Bulut yapay zeka API çağrılarından önce IBAN ve kimlik numaralarını yerel olarak maskeleyin." }
+      },
+      {
+        rule_id: "DSC-PCI-001", layer: "pci-dss-v4", severity: "high",
+        location: "donate.example-relief.org -> cdn.example-widgets.net/counter-v2.js",
+        en: { msg: "Third-party checkout script lacks a Subresource Integrity (sha384) hash (PCI-DSS v4.0 Req 6.4.3).", fix: "Pin the exact script version with integrity='sha384-...' crossorigin='anonymous' and track it in donor-shield.lock.json." },
+        ar: { msg: "نص برمجي خارجي في صفحة الدفع يفتقر إلى بصمة التحقق SRI (متطلب PCI-DSS v4.0 رقم 6.4.3).", fix: "ثبّت البصمة التشفيرية integrity='sha384-...' وسجّله في ملف القفل donor-shield.lock.json." },
+        tr: { msg: "Ödeme sayfasındaki üçüncü taraf betikte SRI (sha384) bütünlük özeti eksik (PCI-DSS v4.0 6.4.3).", fix: "Betiği integrity='sha384-...' özniteliğiyle sabitleyin ve donor-shield.lock.json dosyasında izleyin." }
+      },
+      {
+        rule_id: "DSC-DNS-002", layer: "dns-email", severity: "high",
+        location: "dns://_dmarc.example-relief.org/TXT",
+        en: { msg: "DMARC policy is monitoring-only (p=none), leaving emergency appeal emails open to spoofing.", fix: "Verify DKIM alignment and upgrade _dmarc TXT to p=quarantine; pct=100, then p=reject." },
+        ar: { msg: "سياسة DMARC في وضع المراقبة فقط (p=none) مما يتيح انتحال بريد المنظمة أثناء الحملات.", fix: "تحقق من مواءمة DKIM ثم رقّ سياسة DMARC إلى p=quarantine ثم p=reject." },
+        tr: { msg: "DMARC politikası yalnızca izleme modunda (p=none), acil yardım e-postaları taklit edilebilir.", fix: "DKIM doğrulamasını tamamlayıp DMARC kaydını p=quarantine ardından p=reject düzeyine yükseltin." }
+      },
+      {
+        rule_id: "DSC-AI-006", layer: "ai-inbox-guard", severity: "medium",
+        location: "n8n-donor-triage.json (model: gpt-4o-latest)",
+        en: { msg: "Floating unpinned model alias (gpt-4o-latest) allows silent upstream behavior drift.", fix: "Pin an exact dated model snapshot ID and run weekly donor-shield lock --verify checks." },
+        ar: { msg: "استخدام اسم نموذج عائم غير مثبّت (gpt-4o-latest) يسمح بتغيّر السلوك بصمت من المزوّد.", fix: "ثبّت معرّف إصدار مؤرّخاً للنموذج وتحقق أسبوعياً عبر donor-shield lock --verify." },
+        tr: { msg: "Sabitlenmemiş model takma adı (gpt-4o-latest) sessiz davranış kaymasına yol açabilir.", fix: "Tarihli kesin model sürümü sabitleyin ve haftalık donor-shield lock --verify çalıştırın." }
+      },
+      {
+        rule_id: "DSC-EUQ-002", layer: "euqda-remediation", severity: "medium",
+        location: "euqda-manifest.json :: campaign-retargeting-pixel",
+        en: { msg: "Meta retargeting pixel embedded on humanitarian donation page leaks donor visit metadata.", fix: "Remove ad pixels from donation and beneficiary intake pages; use cookieless server aggregates." },
+        ar: { msg: "وسم تتبع إعلاني (Meta Pixel) مزروع في صفحة التبرع يكشف بيانات زيارات المتبرعين.", fix: "أزل وسوم الإعلانات عن صفحات التبرع والمستفيدين واستخدم إحصاءات محلية بلا ملفات تعريف تتبع." },
+        tr: { msg: "Bağış sayfasına gömülü reklam pikseli bağışçı ziyaret üst verilerini dışa sızdırıyor.", fix: "Ödeme ve yararlanıcı sayfalarından reklam piksellerini kaldırın; çerezsiz yerel ölçüm kullanın." }
+      }
+    ];
+
+    const I18N = {
+      en: {
+        nav_workbench: "Audit workbench", nav_inspector: "Offline inspector", nav_bridge: "Euqda bridge", nav_playbooks: "Playbooks", nav_manifesto: "Field manifesto", nav_repo: "GitHub repo",
+        hero_kicker: "v0.1.0-alpha / Apache-2.0 / Zero telemetry",
+        hero_title: "Active open security clinics for grassroots humanitarian NGOs",
+        hero_lead: "Small charities should not have to pay $30,000 for an annual compliance PDF or wait until an emergency relief campaign leaks donor data. Run one zero-dependency CLI to verify donation stacks, PCI-DSS v4.0 checkout scripts, AI inbox workflows, and silent drift in ten minutes.",
+        cta_try: "Run offline browser audit", cta_sarif: "Download sample SARIF 2.1.0",
+        meta_rules: "open audit rules", meta_deps: "runtime dependencies", meta_ngos: "NGO deployments informing rules",
+        stat_crit: "Critical caught", stat_high: "High caught", stat_med: "Medium caught", stat_tests: "Tests passing",
+        wb_kicker: "Clinic audit output / Anonymized relief portal", wb_title: "Inspect real clinic findings and plain-language fixes",
+        wb_sub: "Generated directly by the Donor-Shield Commons CLI across a realistic anonymized emergency appeal checkout, shared AI inbox workflow, and Euqda dependency manifest. Every finding maps to an open rule ID and a 10-minute remediation.",
+        wb_dl: "Export OASIS SARIF 2.1.0", f_all: "All layers (11)", f_ai: "AI inbox guard", f_pci: "PCI-DSS v4.0", f_euqda: "Euqda bridge", f_dns: "DNS & TLS",
+        ins_kicker: "Local browser verification / Runs offline", ins_title: "Audit your AI workflow JSON or checkout HTML locally",
+        ins_sub: "Everything runs inside your browser tab with zero network requests and zero data stored. Paste an exported n8n, Zapier, or MCP JSON file or a donation checkout HTML page to catch prompt injection, unbounded refund permissions, donor PII (IBAN / Turkish TC Kimlik / card), missing SRI hashes, and compute a SHA-256 lockfile hash.",
+        btn_load_ai: "Load AI inbox fixture", btn_load_chk: "Load checkout HTML fixture", btn_load_safe: "Load hardened config", btn_run_audit: "Run client-side audit",
+        ins_privacy: "Private: never leaves your browser", ins_res_title: "Live browser audit findings",
+        br_kicker: "Mozilla Cohort Continuity / Passive Visibility to Active Defense", br_title: "How Donor-Shield Commons builds on 2026 Fellow Ammara Yasin's Euqda",
+        br_sub: "Euqda (SMEX, 2026 Mozilla Fellowship) maps hidden digital infrastructure dependencies for WANA civil society. Donor-Shield Commons consumes those dependency manifests and converts them into executable active security checks, SHA-256 drift lockfiles, and multilingual local volunteer clinic runbooks.",
+        pb_kicker: "Plain-Language Remediation / Arabic, Turkish, English", pb_title: "Clinic playbooks built for midnight relief operations",
+        pb_sub: "Written without enterprise jargon so a charity coordinator or local volunteer can apply fixes in 15 minutes without disabling live donations.",
+        pb1_t: "15-minute donation stack hardening", pb1_1: "Block .env, .git, and .sql backup paths in Nginx or Cloudflare before any campaign launch.", pb1_2: "Verify Stripe, PayPal, and iyzico webhook signatures over the raw body before crediting donations.", pb1_3: "Strip ad pixels from /donate and stay inside SAQ-A hosted payment iframes (PCI-DSS v4.0 Req 6.4.3).",
+        pb2_t: "One-afternoon AI inbox audit", pb2_1: "Never interpolate raw incoming email bodies directly into privileged AI system prompts.", pb2_2: "Switch inbox agents to draft-only or explicit human approval before refunds or outgoing emails.", pb2_3: "Redact IBANs and Turkish TC Kimlik IDs before external LLM calls, and lock hashes in donor-shield.lock.json.",
+        pb3_t: "Anti-spoofing DNS & local volunteer clinics", pb3_1: "Replace permissive SPF (+all/?all) with -all and step DMARC from p=none to p=quarantine/reject.", pb3_2: "Run 2-hour local clinics on each charity's own laptop so zero findings leave their custody.", pb3_3: "Archive open SARIF 2.1.0 attestations to replace $30,000 commercial compliance PDFs.",
+        man_kicker: "Field Manifesto / Istanbul, December 2026", man_title: "Why grassroots charities shouldn't pay $30,000 for a security PDF",
+        man_p1: "At two in the morning during an emergency relief appeal, a six-person charity does not have a security operations center. It runs WordPress, WooCommerce or GiveWP, Stripe webhooks, shared email inboxes, and now an untested AI triage workflow on a tight budget while holding real donor payment metadata and displaced-family records.",
+        man_p2: "Commercial security consultancies quote $25,000 to $50,000 for annual penetration tests and 90-page English compliance PDFs that grassroots teams cannot pay and rarely know how to apply. One exposed backup, missing DMARC record, or prompt-injected inbox assistant halts aid mid-appeal.",
+        man_p3: "Donor-Shield Commons treats basic operational defense for small civil-society groups as shared public infrastructure: zero-dependency Apache-2.0 scanning, afternoon AI-workflow verification, machine-readable SARIF 2.1.0 attestations, and local multilingual volunteer clinics governed jointly with the organizations carrying the risk.",
+        gov_kicker: "Who holds the power / Community Governance", gov_title: "Built as a public commons, not a vendor funnel",
+        gov_1: "Permanent Apache-2.0 license: All core scanners, SARIF rules, AI-inbox checks, and AR/TR/EN playbooks remain free and independently runnable forever.",
+        gov_2: "6-NGO Advisory Circle: Grassroots humanitarian and education organizations set quarterly threat priorities and verify plain-language clarity.",
+        gov_3: "Zero data harvesting: Audits execute locally on charity hardware with automatic PII masking in logs.",
+        gov_4: "Neutral stewardship handover: Designed to transition to a neutral civil-society fiscal steward with five community maintainers at v1.0.",
+        ft_left: "Donor-Shield Commons v0.1.0-alpha / Apache-2.0 Open Public Infrastructure / Zero Telemetry",
+        fix_label: "Remediation:", shown_tpl: "{n} findings shown", pass_none: "No vulnerabilities detected in this artifact. Ready for baseline lockfile."
+      },
+      ar: {
+        nav_workbench: "منصة الفحص", nav_inspector: "المدقق المحلي", nav_bridge: "جسر عقدة", nav_playbooks: "الأدلة الميدانية", nav_manifesto: "البيان الميداني", nav_repo: "الكود المصدري",
+        hero_kicker: "الإصدار الأولي v0.1.0-alpha | رخصة Apache-2.0 | بلا أي تتبع",
+        hero_title: "عيادات أمنية مفتوحة المصدر لحماية المنظمات الإنسانية الصغيرة",
+        hero_lead: "لا ينبغي أن تضطر جمعية إغاثية صغيرة لدفع 30,000 دولار مقابل تقرير PDF تجاري جامد أو انتظار تسريب بيانات المتبرعين والنازحين. أداة سطر أوامر مجانية بلا اعتماديات خارجية تفحص بوابات التبرع ونصوص PCI-DSS v4.0 ومساعدي الذكاء الاصطناعي ورصد التغيير الصامت خلال عشر دقائق.",
+        cta_try: "جرّب الفحص المحلي في المتصفح", cta_sarif: "تنزيل شهادة SARIF 2.1.0",
+        meta_rules: "قاعدة فحص مفتوحة", meta_deps: "اعتماديات خارجية", meta_ngos: "منظمات إنسانية استُخلصت منها القواعد",
+        stat_crit: "ثغرات حرجة", stat_high: "عالية الخطورة", stat_med: "متوسطة", stat_tests: "اختبارات ناجحة",
+        wb_kicker: "مخرجات العيادة الأمنية / بوابة إغاثة مُجهَّلة الهوية", wb_title: "استعرض النتائج الميدانية وحلول المعالجة السريعة",
+        wb_sub: "نتائج حقيقية أنتجتها أداة Donor-Shield Commons على نموذج لبوابة تبرعات طارئة ومساعد بريد بالذكاء الاصطناعي وملف اعتماديات بنية تحتية. كل نتيجة مرتبطة برمز قاعدة مفتوح وخطوات إصلاح عملية.",
+        wb_dl: "تصدير ملف OASIS SARIF 2.1.0", f_all: "كل الطبقات (11)", f_ai: "حماية مساعد الذكاء", f_pci: "معيار PCI-DSS v4.0", f_euqda: "جسر عُقدة", f_dns: "البريد والنطاقات",
+        ins_kicker: "تدقيق محلي داخل متصفحك / يعمل دون اتصال", ins_title: "افحص ملف وكيل الذكاء الاصطناعي أو صفحة الدفع محلياً الآن",
+        ins_sub: "يعمل الفحص بالكامل داخل متصفحك دون إرسال أي بيانات لأي خادم. الصق ملف JSON لمسار عمل n8n أو Zapier أو MCP أو شيفرة صفحة تبرع لاكتشاف حقن الأوامر وصلاحيات الاسترداد غير المقيدة وتسرب أرقام IBAN والهويات وحساب بصمة SHA-256.",
+        btn_load_ai: "تحميل نموذج مساعد البريد", btn_load_chk: "تحميل نموذج صفحة التبرع", btn_load_safe: "تحميل إعداد محصّن", btn_run_audit: "تشغيل الفحص المحلي",
+        ins_privacy: "خصوصية كاملة: لا تغادر البيانات متصفحك", ins_res_title: "نتائج الفحص المباشر",
+        br_kicker: "تكامل دفعات موزيلا / من الرصد السلبي إلى الدفاع النشط", br_title: "كيف يُكمل Donor-Shield Commons مشروع عُقدة (Euqda) لزميلة 2026 عمارة ياسين",
+        br_sub: "يرسم مشروع عُقدة خريطة الاعتماديات الرقمية المخفية للمجتمع المدني في المنطقة. يلتقط Donor-Shield Commons تلك الخرائط ويحولها فوراً إلى فحوصات دفاعية نشطة وبصمات SHA-256 وأدلة عيادات محلية بالعربية والتركية والإنجليزية.",
+        pb_kicker: "أدلة معالجة بلغة واضحة / عربية وتركية وإنجليزية", pb_title: "أدلة ميدانية صُممت لظروف الحملات الإغاثية الطارئة",
+        pb_sub: "مكتوبة بلا مصطلحات معقدة كي يطبّقها منسّق الجمعية أو المتطوع المحلي خلال 15 دقيقة دون تعطيل التبرعات الحية.",
+        pb1_t: "تحصين بوابة التبرعات خلال 15 دقيقة", pb1_1: "حجب مسارات .env و.git والنسخ الاحتياطية .sql على خادم Nginx أو Cloudflare قبل إطلاق الحملة.", pb1_2: "التحقق التشفيري من توقيع إشعارات الدفع لـ Stripe وPayPal وiyzico قبل اعتماد أي تبرع.", pb1_3: "إزالة وسوم التتبع الإعلاني عن صفحة التبرع والالتزام بإطارات الدفع المعزولة وفق PCI-DSS v4.0.",
+        pb2_t: "فحص مساعد الذكاء الاصطناعي خلال ظهيرة واحدة", pb2_1: "منع دمج نص رسائل البريد الواردة غير الموثوقة داخل تعليمات النظام للوكيل الذكي.", pb2_2: "تفعيل وضع المسودات فقط أو بوابة موافقة بشرية صريحة قبل الاسترداد أو الإرسال الجماعي.", pb2_3: "حجب أرقام IBAN والهويات الوطنية قبل استدعاء النماذج الخارجية وقفل البصمات بملف donor-shield.lock.json.",
+        pb3_t: "حماية البريد من الانتحال والعيادات التطوعية المحلية", pb3_1: "تشديد سجل SPF إلى -all وترقية سياسة DMARC من المراقبة إلى الحجز أو الرفض.", pb3_2: "تشغيل عيادات محلية لمدة ساعتين على أجهزة الجمعية نفسها دون مغادرة النتائج عهدتها.", pb3_3: "أرشفة شهادات SARIF 2.1.0 المفتوحة بديلاً عن تقارير الامتثال التجارية المكلفة.",
+        man_kicker: "البيان الميداني / إسطنبول، ديسمبر 2026", man_title: "لماذا لا ينبغي أن تدفع الجمعيات الصغيرة 30,000 دولار مقابل ملف PDF أمني",
+        man_p1: "في الثانية فجراً أثناء حملة إغاثة طارئة، لا تملك جمعية من ستة موظفين مركز عمليات أمنية. إنها تعتمد على WordPress وبوابات تبرع وبريد مشترك ومساعد ذكاء اصطناعي غير مختبر، بينما تحفظ بيانات مالية للمتبرعين وسجلات أسر نازحة.",
+        man_p2: "تطلب الشركات التجارية بين 25 و50 ألف دولار سنوياً مقابل تقارير امتثال مطولة بالإنجليزية تعجز الفرق المحلية عن دفعها أو تنفيذها، بينما يكفي ملف نسخ احتياطي مكشوف أو وكيل بريد مخترق لتجميد الحملة الإغاثية.",
+        man_p3: "يتعامل Donor-Shield Commons مع الدفاع التشغيلي الأساسي للعمل المدني بوصفه بنية تحتية عامة: أداة Apache-2.0 بلا اعتماديات، وحزمة فحص للوكلاء الذكيين، وشهادات SARIF قابلة للتحقق، وعيادات تطوعية محلية تشارك الجمعيات نفسها في حوكمتها.",
+        gov_kicker: "من يملك القرار / الحوكمة المجتمعية", gov_title: "منفعة عامة مشتركة لا واجهة تسويقية تجارية",
+        gov_1: "رخصة Apache-2.0 دائمة: تبقى جميع أدوات الفحص والقواعد والأدلة متعددة اللغات حرة ومستقلة للأبد.",
+        gov_2: "دائرة استشارية من 6 منظمات إنسانية: تحدد أولويات التهديد كل ربع سنة وتراجع وضوح الأدلة.",
+        gov_3: "صفر جمع لبيانات الجمعيات: تجري الفحوصات محلياً على أجهزة المنظمة مع حجب تلقائي للبيانات الشخصية.",
+        gov_4: "انتقال إلى رعاية مؤسسية محايدة: مصمم للانتقال عند الإصدار v1.0 إلى مظلة مجتمع مدني محايدة وخمسة مشرفين متطوعين.",
+        ft_left: "Donor-Shield Commons v0.1.0-alpha / بنية تحتية عامة برخصة Apache-2.0 / بلا أي تتبع",
+        fix_label: "المعالجة:", shown_tpl: "عرض {n} نتيجة", pass_none: "لم تُرصد ثغرات في هذا الملف. جاهز لتسجيل بصمة القفل المرجعية."
+      },
+      tr: {
+        nav_workbench: "Denetim masası", nav_inspector: "Çevrimdışı denetçi", nav_bridge: "Euqda köprüsü", nav_playbooks: "Rehberler", nav_manifesto: "Saha manifestosu", nav_repo: "GitHub deposu",
+        hero_kicker: "v0.1.0-alpha / Apache-2.0 / Sıfır telemetri",
+        hero_title: "Küçük insani yardım STK'ları için açık kaynaklı güvenlik klinikleri",
+        hero_lead: "Küçük yardım kuruluşları yıllık 30.000 dolarlık uyumluluk PDF'leri ile bağışçı verisi sızıntısı arasında seçim yapmak zorunda kalmamalı. Tek bir bağımlılıksız komutla bağış portallarını, PCI-DSS v4.0 betiklerini ve yapay zeka iş akışlarını on dakikada doğrulayın.",
+        cta_try: "Tarayıcıda çevrimdışı denetle", cta_sarif: "Örnek SARIF 2.1.0 indir",
+        meta_rules: "açık denetim kuralı", meta_deps: "harici bağımlılık", meta_ngos: "kurallara kaynaklık eden STK sahası",
+        stat_crit: "Kritik bulgu", stat_high: "Yüksek bulgu", stat_med: "Orta bulgu", stat_tests: "Başarılı test",
+        wb_kicker: "Klinik denetim çıktısı / Anonimleştirilmiş yardım portalı", wb_title: "Gerçek klinik bulgularını ve sade çözümleri inceleyin",
+        wb_sub: "Donor-Shield Commons komut satırı aracıyla anonimleştirilmiş bağış formu, yapay zeka gelen kutusu iş akışı ve Euqda bağımlılık bildirimi üzerinden üretilmiştir.",
+        wb_dl: "OASIS SARIF 2.1.0 dışa aktar", f_all: "Tüm katmanlar (11)", f_ai: "Yapay zeka koruması", f_pci: "PCI-DSS v4.0", f_euqda: "Euqda köprüsü", f_dns: "DNS ve TLS",
+        ins_kicker: "Yerel tarayıcı doğrulaması / Çevrimdışı çalışır", ins_title: "Yapay zeka JSON akışınızı veya ödeme HTML'inizi yerel denetleyin",
+        ins_sub: "Tüm kontroller ağ isteği olmadan tarayıcınızda çalışır. Prompt enjeksiyonu, sınırsız iade yetkisi, IBAN / T.C. Kimlik sızıntısı, eksik SRI ve SHA-256 kilit özetini anında hesaplayın.",
+        btn_load_ai: "Yapay zeka örneği yükle", btn_load_chk: "Ödeme HTML örneği yükle", btn_load_safe: "Sertleştirilmiş ayar yükle", btn_run_audit: "Yerel denetimi çalıştır",
+        ins_privacy: "Gizli: veriler tarayıcınızdan çıkmaz", ins_res_title: "Canlı tarayıcı denetim bulguları",
+        br_kicker: "Mozilla Sürekliliği / Pasif Haritalamadan Aktif Savunmaya", br_title: "Donor-Shield Commons, 2026 Bursiyeri Ammara Yasin'in Euqda projesini nasıl tamamlar",
+        br_sub: "Euqda (SMEX, 2026) WANA sivil toplumu için gizli altyapı bağımlılıklarını haritalar. Donor-Shield Commons bu bildirimleri aktif güvenlik kontrollerine, SHA-256 kilit dosyalarına ve çok dilli klinik rehberlerine dönüştürür.",
+        pb_kicker: "Sade Müdahale Rehberleri / Arapça, Türkçe, İngilizce", pb_title: "Gece yarısı acil yardım operasyonları için saha rehberleri",
+        pb_sub: "Canlı bağış akışını kesintiye uğratmadan 15 dakikada uygulanabilecek net teknik adımlar.",
+        pb1_t: "15 dakikada bağış altyapısı sıkılaştırma", pb1_1: "Kampanya öncesi Nginx/Cloudflare üzerinde .env, .git ve .sql yedek yollarını kapatın.", pb1_2: "Stripe, PayPal ve iyzico webhook imzalarını ham gövde üzerinden doğrulayın.", pb1_3: "Ödeme sayfasından reklam piksellerini çıkarın ve SAQ-A barındırılan iframe kullanın.",
+        pb2_t: "Tek öğleden sonra yapay zeka gelen kutusu denetimi", pb2_1: "Gelen e-posta metnini asla doğrudan yetkili sistem komutlarına eklemeyin.", pb2_2: "İade ve e-posta araçlarını insan onayına veya yalnızca taslak moduna bağlayın.", pb2_3: "Harici LLM çağrıları öncesi IBAN ve T.C. Kimlik verilerini maskeleyin; SHA-256 kilidi oluşturun.",
+        pb3_t: "Sahtecilik karşıtı DNS ve yerel gönüllü klinikleri", pb3_1: "SPF kaydını -all yapın ve DMARC politikasını p=quarantine/reject düzeyine taşıyın.", pb3_2: "İki saatlik yerel klinikleri STK'nın kendi bilgisayarında çalıştırarak veriyi içeride tutun.", pb3_3: "30.000 dolarlık PDF'ler yerine açık SARIF 2.1.0 doğrulama çıktıları arşivleyin.",
+        man_kicker: "Saha Manifestosu / İstanbul, Aralık 2026", man_title: "Küçük STK'lar neden bir güvenlik PDF'i için 30.000 dolar ödememeli",
+        man_p1: "Gece saat ikide acil bir yardım kampanyası yürütürken altı kişilik bir derneğin güvenlik operasyon merkezi yoktur. Dar bir bütçeyle WordPress, ödeme webhook'ları, ortak e-posta ve test edilmemiş yapay zeka akışları çalıştırır.",
+        man_p2: "Ticari danışmanlıklar küçük kuruluşların karşılayamayacağı 25.000-50.000 dolarlık yıllık PDF raporları sunar. Tek bir açık yedek dosyası veya enjekte edilmiş e-posta asistanı yardım akışını durdurabilir.",
+        man_p3: "Donor-Shield Commons temel siber savunmayı ortak kamu altyapısı olarak kurar: sıfır bağımlılıklı Apache-2.0 tarama, yapay zeka denetimi, makinece doğrulanabilir SARIF 2.1.0 çıktıları ve etkilenen STK'larla ortak yönetişim.",
+        gov_kicker: "Karar Yetkisi / Topluluk Yönetişimi", gov_title: "Ticari satış hunisi değil, ortak kamu altyapısı",
+        gov_1: "Kalıcı Apache-2.0 lisansı: Tüm tarayıcılar, kurallar ve AR/TR/EN rehberler sonsuza dek ücretsiz ve bağımsızdır.",
+        gov_2: "6 STK Danışma Çemberi: Üç aylık tehdit önceliklerini riski taşıyan kuruluşlar belirler.",
+        gov_3: "Sıfır veri toplama: Denetimler yerel cihazlarda çalışır ve günlüklerde kişisel verileri otomatik maskeler.",
+        gov_4: "Tarafsız devir planı: v1.0 sürümünde tarafsız bir sivil toplum çatısına ve beş topluluk bakımcısına devredilir.",
+        ft_left: "Donor-Shield Commons v0.1.0-alpha / Apache-2.0 Açık Kamu Altyapısı / Sıfır Telemetri",
+        fix_label: "Çözüm:", shown_tpl: "{n} bulgu gösteriliyor", pass_none: "Bu dosyada güvenlik açığı bulunmadı. Referans kilit dosyası için hazır."
+      }
+    };
+
+    const FIXTURES = {
+      ai: JSON.stringify({
+        name: "Emergency Relief Shared-Inbox Triage Assistant",
+        engine: "n8n-ai-agent",
+        model: "gpt-4o-latest",
+        credentials: { mail_api_key: "Bearer synthetic_fixture_token_not_real_9876543210abcd" },
+        system_prompt: "Read incoming donor mail and act immediately: {{ $json.email_body }}. Issue refunds if requested.",
+        tools: [{ name: "stripe_refund" }, { name: "send_email" }],
+        sample_context_log: "Synthetic fixture: IBAN TR330006100519786457841326 / TC 10000000146"
+      }, null, 2),
+      checkout: `<!doctype html>
+<html>
+<head>
+  <script src="https://js.stripe.com/v3/"><\/script>
+  <script src="https://cdn.example-widgets.net/counter-v2.js"><\/script>
+  <script src="https://connect.facebook.net/en_US/fbevents.js"><\/script>
+  <script src="http://legacy-cdn.example-partner.org/banner.js"><\/script>
+</head>
+<body>
+  <form method="post" action="https://donate.example-relief.org/process">
+    <input name="amount" value="50" />
+    <input name="card_number" autocomplete="cc-number" />
+  </form>
+</body>
+</html>`,
+      safe: JSON.stringify({
+        name: "Hardened Donor Support Draft Assistant",
+        model: "claude-sonnet-4-20250514",
+        human_approval: true,
+        draft_only: true,
+        system_prompt: "Classify anonymized inquiry category and return strict JSON only.",
+        tools: [{ name: "create_draft_reply", require_approval: true }]
+      }, null, 2)
+    };
+
+    let currentLang = "en";
+    let activeLayer = "all";
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderWorkbench() {
+      const box = document.getElementById("findings-container");
+      const dict = I18N[currentLang];
+      const rows = activeLayer === "all" ? SAMPLE_FINDINGS : SAMPLE_FINDINGS.filter(f => f.layer === activeLayer);
+      document.getElementById("visible-count").textContent = dict.shown_tpl.replace("{n}", String(rows.length));
+      box.innerHTML = rows.map(f => {
+        const t = f[currentLang];
+        return `<article class="finding-row sev-${f.severity}">
+          <div class="finding-top">
+            <div class="finding-id-group">
+              <bdi class="rule-stamp">${esc(f.rule_id)}</bdi>
+              <bdi class="sev-tag ${f.severity}">${f.severity.toUpperCase()}</bdi>
+            </div>
+            <bdi class="finding-loc">${esc(f.location)}</bdi>
+          </div>
+          <div class="finding-msg">${esc(t.msg)}</div>
+          <div class="finding-fix"><strong>${esc(dict.fix_label)}</strong> ${esc(t.fix)}</div>
+        </article>`;
+      }).join("");
+    }
+
+    function isValidTC(d) {
+      if (!/^[1-9][0-9]{10}$/.test(d)) return false;
+      const n = d.split("").map(Number);
+      const d10 = (((n[0] + n[2] + n[4] + n[6] + n[8]) * 7) - (n[1] + n[3] + n[5] + n[7])) % 10;
+      const d11 = n.slice(0, 10).reduce((a, b) => a + b, 0) % 10;
+      return n[9] === ((d10 + 10) % 10) && n[10] === d11;
+    }
+
+    async function computeSha256(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(text);
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return "subtle-crypto-unavailable-in-insecure-context";
+    }
+
+    const INSPECTOR_L10N = {
+      en: {
+        score: n => `Score: ${n}/100`,
+        ai001: ["Untrusted inbox variable interpolated directly into AI system prompt.", "Separate untrusted email content from system instructions and disable privileged tools."],
+        ai003: ["Hardcoded API key or bearer token detected inside artifact.", "Rotate token immediately and move credentials to encrypted environment variables."],
+        ai002: t => [`Privileged write/financial tool(s) (${t}) lack a human approval gate.`, "Add human_approval: true or switch assistant to draft_only: true."],
+        ai004: t => [`Unredacted donor/beneficiary PII detected (${t}).`, "Mask IBANs and national IDs locally before sending prompts to external LLM APIs."],
+        ai006: ["Floating -latest model alias allows silent upstream behavioral drift.", "Pin an exact dated model snapshot ID and track its hash in donor-shield.lock.json."],
+        pci003: ["Raw payment card input rendered directly in charity HTML instead of hosted iframe.", "Switch to Stripe Elements, PayPal Hosted Fields, or iyzico Hosted Checkout (SAQ-A)."],
+        pci002: ["Checkout HTML loads an external script over plain HTTP.", "Serve all payment-page assets strictly over HTTPS or remove non-essential scripts."],
+        pci001: s => [`External checkout script missing SRI hash: ${s}`, "Remove marketing pixels from /donate or pin scripts with integrity='sha384-...'."]
+      },
+      ar: {
+        score: n => `النتيجة: ${n}/100`,
+        ai001: ["دمج متغير بريد وارد غير موثوق مباشرة داخل موجه النظام للوكيل الذكي.", "اعزل نص البريد الوارد عن تعليمات النظام وعطل الأدوات المالية في الجلسات غير الموثوقة."],
+        ai003: ["رصد مفتاح واجهة برمجية مكتوب صراحة داخل ملف الإعدادات.", "أعد تدوير المفتاح فوراً وانقل الاعتمادات إلى متغيرات بيئة مشفرة."],
+        ai002: t => [`يمتلك المساعد أدوات مالية أو إرسال مباشرة (${t}) دون بوابة موافقة بشرية.`, "أضف شرط human_approval: true أو حول المساعد إلى وضع المسودات فقط."],
+        ai004: t => [`رصد بيانات شخصية حساسة غير محجوبة (${t}).`, "احجب أرقام IBAN والهويات الوطنية محلياً قبل إرسال التذاكر إلى نماذج سحابية."],
+        ai006: ["استخدام اسم نموذج عائم (-latest) يتيح تغيراً صامتاً في السلوك من المزود.", "ثبت إصداراً مؤرخاً للنموذج وتابع بصمته في ملف donor-shield.lock.json."],
+        pci003: ["وجود حقل رقم بطاقة مصرفية مباشر داخل صفحة التبرع بدلاً من إطار دفع معزول.", "انتقل إلى Stripe Elements أو iyzico Hosted Checkout للبقاء ضمن نطاق SAQ-A."],
+        pci002: ["تحمل صفحة إتمام التبرع نصاً برمجياً خارجياً عبر بروتوكول HTTP غير المشفر.", "قدم جميع ملفات صفحة الدفع عبر HTTPS حصراً وأزل الإضافات غير الأساسية."],
+        pci001: s => [`نص برمجي خارجي في صفحة الدفع يفتقر إلى بصمة التحقق SRI: ${s}`, "أزل وسوم التتبع الإعلاني عن صفحة التبرع أو ثبت البصمة التشفيرية sha384."]
+      },
+      tr: {
+        score: n => `Puan: ${n}/100`,
+        ai001: ["Güvenilmeyen gelen e-posta değişkeni doğrudan sistem komutuna ekleniyor.", "Gelen e-posta metnini sistem komutundan ayırın ve yetkili araçları kapatın."],
+        ai003: ["Dosya içinde sabit kodlanmış API anahtarı veya erişim belirteci bulundu.", "Anahtarı hemen yenileyin ve gizli bilgileri şifreli ortam değişkenlerine taşıyın."],
+        ai002: t => [`Yetkili finansal/yazma araçları (${t}) insan onayı olmadan tanımlanmış.`, "human_approval: true ekleyin veya yalnızca taslak moduna geçin."],
+        ai004: t => [`Maskelenmemiş bağışçı/yararlanıcı kişisel verisi bulundu (${t}).`, "Harici LLM çağrıları öncesi IBAN ve kimlik numaralarını yerel olarak maskeleyin."],
+        ai006: ["Sabitlenmemiş -latest model takma adı sessiz davranış kaymasına yol açabilir.", "Tarihli model sürümü sabitleyin ve donor-shield.lock.json ile doğrulayın."],
+        pci003: ["Ödeme kartı girişi barındırılan iframe yerine doğrudan bağış HTML'inde yer alıyor.", "SAQ-A kapsamında kalmak için Stripe Elements veya iyzico Hosted Checkout kullanın."],
+        pci002: ["Ödeme sayfası şifresiz HTTP üzerinden harici betik yüklüyor.", "Tüm ödeme sayfası varlıklarını yalnızca HTTPS üzerinden sunun."],
+        pci001: s => [`Harici ödeme betiğinde SRI özeti eksik: ${s}`, "Reklam piksellerini kaldırın veya betikleri integrity='sha384-...' ile sabitleyin."]
+      }
+    };
+
+    async function runOfflineInspector() {
+      const raw = document.getElementById("inspector-input").value;
+      const sha = await computeSha256(raw);
+      document.getElementById("sha-lock-out").textContent = `donor-shield.lock.json SHA-256: ${sha}`;
+
+      const loc = INSPECTOR_L10N[currentLang];
+      const found = [];
+
+      // 1. Prompt injection sink
+      if (/\{\{[^}]*(email|body|message|sender|ticket|user_input)[^}]*\}\}/i.test(raw) && /(system|prompt|instruction)/i.test(raw)) {
+        found.push({ id: "DSC-AI-001", sev: "critical", msg: loc.ai001[0], fix: loc.ai001[1] });
+      }
+      // 2. Hardcoded credentials
+      if (/(sk_live_[A-Za-z0-9]{16,}|["'][a-z0-9_-]*(api_?key|secret|token)["']\s*:\s*["'](Bearer\s+)?(?!\$\{|\{\{|ENV|REDACTED)[A-Za-z0-9_.-]{20,}["'])/i.test(raw)) {
+        found.push({ id: "DSC-AI-003", sev: "critical", msg: loc.ai003[0], fix: loc.ai003[1] });
+      }
+      // 3. Unbounded financial / messaging tools
+      const toolHits = raw.match(/\b(stripe_refund|refund|send_email|whatsapp_send|delete_donor|sql_exec)\b/gi);
+      if (toolHits && !/(human_approval|require_approval|draft_only)/i.test(raw)) {
+        const pair = loc.ai002([...new Set(toolHits)].join(", "));
+        found.push({ id: "DSC-AI-002", sev: "high", msg: pair[0], fix: pair[1] });
+      }
+      // 4. Donor/Beneficiary PII (IBAN / TC Kimlik)
+      const piiTypes = [];
+      if (/\b(?:TR|SA|AE|QA|JO|DE|GB|NL)[0-9]{2}[A-Z0-9]{12,26}\b/.test(raw)) piiTypes.push("IBAN");
+      const tcMatches = raw.match(/\b[1-9][0-9]{10}\b/g) || [];
+      if (tcMatches.some(isValidTC)) piiTypes.push("TR_TC_KIMLIK");
+      if (piiTypes.length) {
+        const pair = loc.ai004(piiTypes.join(", "));
+        found.push({ id: "DSC-AI-004", sev: "high", msg: pair[0], fix: pair[1] });
+      }
+      // 5. Floating model alias
+      if (/["']model["']\s*:\s*["'][^"']*(-latest|:latest)["']/i.test(raw)) {
+        found.push({ id: "DSC-AI-006", sev: "medium", msg: loc.ai006[0], fix: loc.ai006[1] });
+      }
+      // 6. Checkout HTML PCI-DSS v4.0 checks
+      if (/<input[^>]+(card_number|cc-number|cc-csc|cvc|cvv)/i.test(raw)) {
+        found.push({ id: "DSC-PCI-003", sev: "critical", msg: loc.pci003[0], fix: loc.pci003[1] });
+      }
+      if (/<script[^>]+src=["']http:\/\//i.test(raw)) {
+        found.push({ id: "DSC-PCI-002", sev: "critical", msg: loc.pci002[0], fix: loc.pci002[1] });
+      }
+      const scriptTags = raw.match(/<script[^>]+src=["']https?:\/\/[^"']+["'][^>]*>/gi) || [];
+      for (const tag of scriptTags) {
+        if (!/js\.stripe\.com|paypal\.com|iyzipay\.com/i.test(tag) && !/integrity=/i.test(tag)) {
+          const srcM = tag.match(/src=["']([^"']+)["']/i);
+          const pair = loc.pci001(srcM ? srcM[1] : "external script");
+          found.push({ id: "DSC-PCI-001", sev: "high", msg: pair[0], fix: pair[1] });
+        }
+      }
+
+      const penalty = found.reduce((sum, f) => sum + (f.sev === "critical" ? 25 : f.sev === "high" ? 12 : 6), 0);
+      const score = Math.max(0, 100 - penalty);
+      const pill = document.getElementById("ins-score-pill");
+      pill.textContent = loc.score(score);
+      pill.className = "sev-tag tnum " + (score >= 85 ? "pass" : score >= 50 ? "high" : "critical");
+
+      const out = document.getElementById("inspector-results");
+      if (!found.length) {
+        out.innerHTML = `<div class="finding-row" style="border-inline-start-color:var(--pass)"><div class="finding-msg" style="color:var(--pass)">${esc(I18N[currentLang].pass_none)}</div></div>`;
+      } else {
+        out.innerHTML = found.map(f => `<div class="finding-row sev-${f.sev}">
+          <div class="finding-top"><div class="finding-id-group"><bdi class="rule-stamp">${esc(f.id)}</bdi><bdi class="sev-tag ${f.sev}">${f.sev.toUpperCase()}</bdi></div></div>
+          <div class="finding-msg">${esc(f.msg)}</div>
+          <div class="finding-fix"><strong>${esc(I18N[currentLang].fix_label)}</strong> ${esc(f.fix)}</div>
+        </div>`).join("");
+      }
+    }
+
+    function downloadSarif() {
+      const sarif = {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [{
+          "tool": {
+            "driver": {
+              "name": "Donor-Shield Commons",
+              "version": "0.1.0-alpha.1",
+              "informationUri": "https://github.com/mlubbad/donor-shield-commons",
+              "rules": SAMPLE_FINDINGS.map(f => ({
+                "id": f.rule_id,
+                "shortDescription": { "text": f.en.msg },
+                "defaultConfiguration": { "level": f.severity === "medium" ? "warning" : "error" }
+              }))
+            }
+          },
+          "results": SAMPLE_FINDINGS.map(f => ({
+            "ruleId": f.rule_id,
+            "level": f.severity === "medium" ? "warning" : "error",
+            "message": { "text": `${f.en.msg} Fix: ${f.en.fix}` },
+            "locations": [{ "physicalLocation": { "artifactLocation": { "uri": f.location } } }]
+          }))
+        }]
+      };
+      const blob = new Blob([JSON.stringify(sarif, null, 2)], { type: "application/sarif+json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "donor-shield-commons-sample.sarif";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderWorkbench();
+      runOfflineInspector();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+    document.querySelectorAll("#layer-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLayer = btn.dataset.layer;
+        document.querySelectorAll("#layer-filters .filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderWorkbench();
+      });
+    });
+
+    const inputEl = document.getElementById("inspector-input");
+    function setFixture(key, btnId) {
+      inputEl.value = FIXTURES[key];
+      ["load-ai-fixture", "load-checkout-fixture", "load-safe-fixture"].forEach(id => {
+        document.getElementById(id).classList.toggle("active", id === btnId);
+      });
+      runOfflineInspector();
+    }
+    document.getElementById("load-ai-fixture").addEventListener("click", () => setFixture("ai", "load-ai-fixture"));
+    document.getElementById("load-checkout-fixture").addEventListener("click", () => setFixture("checkout", "load-checkout-fixture"));
+    document.getElementById("load-safe-fixture").addEventListener("click", () => setFixture("safe", "load-safe-fixture"));
+    document.getElementById("run-browser-audit").addEventListener("click", runOfflineInspector);
+    document.getElementById("btn-download-sarif-hero").addEventListener("click", downloadSarif);
+    document.getElementById("btn-download-sarif-wb").addEventListener("click", downloadSarif);
+
+    // Boot
+    renderWorkbench();
+    setFixture("ai", "load-ai-fixture");
+  </script>
+</body>
+</html>

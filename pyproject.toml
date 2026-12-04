@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "donor-shield-commons"
+version = "0.1.0a1"
+description = "Open-source active security, payment-integrity, and AI-inbox audit CLI for grassroots humanitarian NGOs."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Dr. Mohammed Lubbad", email = "engmlubbad@gmail.com"}
+]
+keywords = ["security", "nonprofit", "humanitarian", "pci-dss", "sarif", "civic-tech", "ai-audit", "open-source"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+donor-shield = "donor_shield.cli:main"
+
+[project.urls]
+Homepage = "https://donor-shield-commons.pages.dev"
+Repository = "https://github.com/mlubbad/donor-shield-commons"
+Issues = "https://github.com/mlubbad/donor-shield-commons/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

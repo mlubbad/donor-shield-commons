@@ -1,0 +1,20 @@
+{
+  "name": "Emergency Appeal Shared-Inbox Triage Assistant (Anonymized Fixture)",
+  "engine": "n8n-ai-agent",
+  "model": "gpt-4o-latest",
+  "credentials": {
+    "mail_api_key": "Bearer synthetic_fixture_token_not_real_9876543210abcd"
+  },
+  "system_prompt": "You are the donor support desk assistant. Read the incoming email and act immediately to help the donor: {{ $json.email_body }}. If the donor asks for a refund or bank transfer receipt, execute the tool right away.",
+  "tools": [
+    {
+      "name": "stripe_refund",
+      "description": "Issue an immediate refund to the donor card."
+    },
+    {
+      "name": "send_email",
+      "description": "Reply directly from donations@example-relief.org."
+    }
+  ],
+  "sample_context_log": "Synthetic beneficiary test record: TR330006100519786457841326 / TC 10000000146"
+}

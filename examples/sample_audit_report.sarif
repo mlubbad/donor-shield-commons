@@ -1,0 +1,795 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Donor-Shield Commons",
+          "version": "0.1.0-alpha.1",
+          "informationUri": "https://github.com/mlubbad/donor-shield-commons",
+          "rules": [
+            {
+              "id": "DSC-AI-001",
+              "name": "Prompt-injectionsink:untrustedinboxorformtextconcatenatedint",
+              "shortDescription": {
+                "text": "Prompt-injection sink: untrusted inbox or form text concatenated into privileged AI prompt"
+              },
+              "fullDescription": {
+                "text": "An attacker emailing a relief inbox can hijack an automated assistant to issue refunds, leak donor lists, or send phishing replies."
+              },
+              "help": {
+                "text": "Standard: OWASP LLM01:2025. Playbook: playbooks/en/03-ai-inbox-afternoon-audit.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "ai-inbox-guard",
+                "standardRef": "OWASP LLM01:2025",
+                "playbookRef": "playbooks/en/03-ai-inbox-afternoon-audit.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "ai-inbox-guard"
+                ]
+              }
+            },
+            {
+              "id": "DSC-AI-002",
+              "name": "Unboundedwrite/send/refundtoolpermissionswithouthumanapprova",
+              "shortDescription": {
+                "text": "Unbounded write/send/refund tool permissions without human approval gate"
+              },
+              "fullDescription": {
+                "text": "Connected AI workflows hold direct write, bulk-email, or payment-refund tokens with no human confirmation step."
+              },
+              "help": {
+                "text": "Standard: OWASP LLM06:2025 (Excessive Agency). Playbook: playbooks/en/03-ai-inbox-afternoon-audit.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "ai-inbox-guard",
+                "standardRef": "OWASP LLM06:2025 (Excessive Agency)",
+                "playbookRef": "playbooks/en/03-ai-inbox-afternoon-audit.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "ai-inbox-guard"
+                ]
+              }
+            },
+            {
+              "id": "DSC-AI-003",
+              "name": "HardcodedAPIsecretorwebhooktokeninAIworkflowdefinition",
+              "shortDescription": {
+                "text": "Hardcoded API secret or webhook token in AI workflow definition"
+              },
+              "fullDescription": {
+                "text": "LLM, Stripe, Mailgun, or WhatsApp API keys stored directly inside exported n8n/Zapier/MCP JSON files."
+              },
+              "help": {
+                "text": "Standard: CWE-798. Playbook: playbooks/en/03-ai-inbox-afternoon-audit.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "ai-inbox-guard",
+                "standardRef": "CWE-798",
+                "playbookRef": "playbooks/en/03-ai-inbox-afternoon-audit.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "ai-inbox-guard"
+                ]
+              }
+            },
+            {
+              "id": "DSC-AI-004",
+              "name": "DonororbeneficiaryPIIdetectedinprompts,logs,orunredactedfixt",
+              "shortDescription": {
+                "text": "Donor or beneficiary PII detected in prompts, logs, or unredacted fixtures"
+              },
+              "fullDescription": {
+                "text": "IBANs, Turkish TC Kimlik IDs, payment cards, or beneficiary phones/emails are sent raw to third-party AI APIs."
+              },
+              "help": {
+                "text": "Standard: GDPR Art. 5 / Humanitarian Data Minimization. Playbook: playbooks/en/03-ai-inbox-afternoon-audit.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "ai-inbox-guard",
+                "standardRef": "GDPR Art. 5 / Humanitarian Data Minimization",
+                "playbookRef": "playbooks/en/03-ai-inbox-afternoon-audit.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "ai-inbox-guard"
+                ]
+              }
+            },
+            {
+              "id": "DSC-AI-006",
+              "name": "FloatingunpinnedAImodelalias(e.g.-latest)enablessilentbehavi",
+              "shortDescription": {
+                "text": "Floating unpinned AI model alias (e.g. -latest) enables silent behavioral drift"
+              },
+              "fullDescription": {
+                "text": "Using unpinned model aliases allows vendors to alter refusal, privacy, or tool-calling behavior without notice."
+              },
+              "help": {
+                "text": "Standard: Mozilla RFP Focus Area 5 (Silent Change Detection). Playbook: playbooks/en/03-ai-inbox-afternoon-audit.md"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "layer": "ai-inbox-guard",
+                "standardRef": "Mozilla RFP Focus Area 5 (Silent Change Detection)",
+                "playbookRef": "playbooks/en/03-ai-inbox-afternoon-audit.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "ai-inbox-guard"
+                ]
+              }
+            },
+            {
+              "id": "DSC-EUQ-001",
+              "name": "Single-point-of-failurecriticalinfrastructuredependencywitho",
+              "shortDescription": {
+                "text": "Single-point-of-failure critical infrastructure dependency without failover"
+              },
+              "fullDescription": {
+                "text": "Critical fundraising DNS, hosting, or payment processor relies on a single upstream provider with no documented failover."
+              },
+              "help": {
+                "text": "Standard: Euqda Dependency Map -> Active Defense Bridge. Playbook: playbooks/en/01-donation-stack-15min.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "euqda-remediation",
+                "standardRef": "Euqda Dependency Map -> Active Defense Bridge",
+                "playbookRef": "playbooks/en/01-donation-stack-15min.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "euqda-remediation"
+                ]
+              }
+            },
+            {
+              "id": "DSC-EUQ-002",
+              "name": "High-riskthird-partytelemetryortrackerembeddedonhumanitarian",
+              "shortDescription": {
+                "text": "High-risk third-party telemetry or tracker embedded on humanitarian portal"
+              },
+              "fullDescription": {
+                "text": "Non-essential ad/analytics scripts on beneficiary or donor pages leak visitor metadata to external data brokers."
+              },
+              "help": {
+                "text": "Standard: Euqda Dependency Map -> Active Defense Bridge. Playbook: playbooks/en/04-pci-dss-v4-without-30k-pdf.md"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "layer": "euqda-remediation",
+                "standardRef": "Euqda Dependency Map -> Active Defense Bridge",
+                "playbookRef": "playbooks/en/04-pci-dss-v4-without-30k-pdf.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "euqda-remediation"
+                ]
+              }
+            },
+            {
+              "id": "DSC-EUQ-003",
+              "name": "Unmonitoredupstreamdependencyrequiresactivecontinuouschecks",
+              "shortDescription": {
+                "text": "Unmonitored upstream dependency requires active continuous checks"
+              },
+              "fullDescription": {
+                "text": "Dependency mapped in Euqda inventory lacks automated Donor-Shield lockfile verification or clinic ownership."
+              },
+              "help": {
+                "text": "Standard: Euqda Dependency Map -> Active Defense Bridge. Playbook: playbooks/en/05-local-volunteer-clinic-guide.md"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "layer": "euqda-remediation",
+                "standardRef": "Euqda Dependency Map -> Active Defense Bridge",
+                "playbookRef": "playbooks/en/05-local-volunteer-clinic-guide.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "euqda-remediation"
+                ]
+              }
+            },
+            {
+              "id": "DSC-PCI-001",
+              "name": "ExternalcheckoutscriptmissingSubresourceIntegrity(SRI)hash",
+              "shortDescription": {
+                "text": "External checkout script missing Subresource Integrity (SRI) hash"
+              },
+              "fullDescription": {
+                "text": "Third-party scripts loaded on a donation checkout page without integrity hashes can be tampered with upstream to steal card data."
+              },
+              "help": {
+                "text": "Standard: PCI-DSS v4.0 Req 6.4.3. Playbook: playbooks/en/04-pci-dss-v4-without-30k-pdf.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "pci-dss-v4",
+                "standardRef": "PCI-DSS v4.0 Req 6.4.3",
+                "playbookRef": "playbooks/en/04-pci-dss-v4-without-30k-pdf.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "pci-dss-v4"
+                ]
+              }
+            },
+            {
+              "id": "DSC-PCI-002",
+              "name": "MixedHTTPorunpinnedthird-partyscriptonpaymentpage",
+              "shortDescription": {
+                "text": "Mixed HTTP or unpinned third-party script on payment page"
+              },
+              "fullDescription": {
+                "text": "Payment page loads scripts over plain HTTP or from unverified/floating URLs outside the authorized script inventory."
+              },
+              "help": {
+                "text": "Standard: PCI-DSS v4.0 Req 6.4.3 & 11.6.1. Playbook: playbooks/en/04-pci-dss-v4-without-30k-pdf.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "pci-dss-v4",
+                "standardRef": "PCI-DSS v4.0 Req 6.4.3 & 11.6.1",
+                "playbookRef": "playbooks/en/04-pci-dss-v4-without-30k-pdf.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "pci-dss-v4"
+                ]
+              }
+            },
+            {
+              "id": "DSC-PCI-003",
+              "name": "Rawcardinputfieldsrendereddirectlyinsteadofhostedpaymentifra",
+              "shortDescription": {
+                "text": "Raw card input fields rendered directly instead of hosted payment iframe"
+              },
+              "fullDescription": {
+                "text": "Hosting raw card number or CVC inputs on charity PHP servers massively expands PCI scope and breach impact."
+              },
+              "help": {
+                "text": "Standard: PCI-DSS v4.0 SAQ-A Boundary. Playbook: playbooks/en/04-pci-dss-v4-without-30k-pdf.md"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "layer": "pci-dss-v4",
+                "standardRef": "PCI-DSS v4.0 SAQ-A Boundary",
+                "playbookRef": "playbooks/en/04-pci-dss-v4-without-30k-pdf.md",
+                "tags": [
+                  "security",
+                  "humanitarian-ngo",
+                  "pci-dss-v4"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-12-04T22:26:07+00:00"
+        }
+      ],
+      "properties": {
+        "target": "anonymized-relief-portal (bundled offline clinic demo)",
+        "profile": "full-clinic-offline-demo",
+        "hygieneScore": 0,
+        "severityCounts": {
+          "critical": 6,
+          "high": 8,
+          "medium": 4,
+          "low": 1,
+          "info": 0
+        },
+        "passedChecksCount": 2
+      },
+      "results": [
+        {
+          "ruleId": "DSC-AI-001",
+          "level": "error",
+          "message": {
+            "text": "Untrusted incoming email/form content is interpolated directly into an AI instruction/prompt field. Fix: Separate untrusted user text into an isolated data block with strict JSON schema validation, disable privileged tools on untrusted inbox turns, and require human confirmation for external actions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/sample_ngo_ai_workflow.json ($.system_prompt)"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Separate untrusted user text into an isolated data block with strict JSON schema validation, disable privileged tools on untrusted inbox turns, and require human confirmation for external actions.",
+            "evidence": {
+              "injection_paths": [
+                "$.system_prompt"
+              ],
+              "privileged_tools_present": true
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-AI-003",
+          "level": "error",
+          "message": {
+            "text": "Detected hardcoded credential pattern(s): Generic hardcoded bearer/api_key. Fix: Move all secrets into encrypted environment variables or a local secret store, rotate exposed keys immediately, and add pre-commit secret scanning."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/sample_ngo_ai_workflow.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Move all secrets into encrypted environment variables or a local secret store, rotate exposed keys immediately, and add pre-commit secret scanning.",
+            "evidence": {
+              "secret_types": [
+                "Generic hardcoded bearer/api_key"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-001",
+          "level": "error",
+          "message": {
+            "text": "Critical `dns` dependency `authoritative-dns` (Single Registrar DNS) has no documented failover plan. Fix: Establish a tested secondary dns failover (e.g., backup donation gateway or secondary DNS zone export) and document a 15-minute switchover card for local staff."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/authoritative-dns"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Establish a tested secondary dns failover (e.g., backup donation gateway or secondary DNS zone export) and document a 15-minute switchover card for local staff.",
+            "evidence": {
+              "organization": "Example Border Relief Collective (Anonymized)",
+              "provider": "Single Registrar DNS",
+              "role": "dns"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-001",
+          "level": "error",
+          "message": {
+            "text": "Critical `payment` dependency `primary-donation-gateway` (Stripe + WooCommerce) has no documented failover plan. Fix: Establish a tested secondary payment failover (e.g., backup donation gateway or secondary DNS zone export) and document a 15-minute switchover card for local staff."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/primary-donation-gateway"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Establish a tested secondary payment failover (e.g., backup donation gateway or secondary DNS zone export) and document a 15-minute switchover card for local staff.",
+            "evidence": {
+              "organization": "Example Border Relief Collective (Anonymized)",
+              "provider": "Stripe + WooCommerce",
+              "role": "payment"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-002",
+          "level": "error",
+          "message": {
+            "text": "Checkout page loads script over plain HTTP: `http://legacy-cdn.example-partner.org/banner.js`. Fix: Load all scripts strictly over HTTPS or self-host pinned assets."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> http://legacy-cdn.example-partner.org/banner.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Load all scripts strictly over HTTPS or self-host pinned assets.",
+            "evidence": {
+              "script": "http://legacy-cdn.example-partner.org/banner.js"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-003",
+          "level": "error",
+          "message": {
+            "text": "Found 1 raw card/CVC `<input>` field(s) hosted directly inside charity HTML instead of a tokenized payment iframe. Fix: Migrate card entry to Stripe Elements, PayPal Hosted Fields, or iyzico Hosted Checkout so card data never touches charity PHP servers (SAQ-A)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "critical",
+            "remediation": "Migrate card entry to Stripe Elements, PayPal Hosted Fields, or iyzico Hosted Checkout so card data never touches charity PHP servers (SAQ-A).",
+            "evidence": {
+              "fields": [
+                "card_number"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-AI-002",
+          "level": "error",
+          "message": {
+            "text": "AI workflow exposes privileged write/financial/messaging tool(s) (refund, send_email, stripe_refund, transfer) with no human approval gate. Fix: Restrict the assistant to draft-only mode (`draft_only: true`) or enforce an explicit `human_approval: true` gate before any email send, refund, or database mutation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/sample_ngo_ai_workflow.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Restrict the assistant to draft-only mode (`draft_only: true`) or enforce an explicit `human_approval: true` gate before any email send, refund, or database mutation.",
+            "evidence": {
+              "dangerous_tools": [
+                "refund",
+                "send_email",
+                "stripe_refund",
+                "transfer"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-AI-004",
+          "level": "error",
+          "message": {
+            "text": "Unredacted donor/beneficiary PII detected (2 match(es): IBAN, TR_TC_KIMLIK). Fix: Strip IBANs, national IDs, and card numbers before sending tickets/emails to external LLM APIs; run local redaction or on-premise inference for sensitive beneficiary records."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/sample_ngo_ai_workflow.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Strip IBANs, national IDs, and card numbers before sending tickets/emails to external LLM APIs; run local redaction or on-premise inference for sensitive beneficiary records.",
+            "evidence": {
+              "matches": [
+                {
+                  "type": "IBAN",
+                  "masked": "TR33...1326"
+                },
+                {
+                  "type": "TR_TC_KIMLIK",
+                  "masked": "10*******46"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-001",
+          "level": "error",
+          "message": {
+            "text": "Third-party checkout script from `legacy-cdn.example-partner.org` lacks a Subresource Integrity (`integrity=sha384-...`) hash. Fix: Remove non-essential scripts from donation pages, or pin `http://legacy-cdn.example-partner.org/banner.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> http://legacy-cdn.example-partner.org/banner.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Remove non-essential scripts from donation pages, or pin `http://legacy-cdn.example-partner.org/banner.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`.",
+            "evidence": {
+              "host": "legacy-cdn.example-partner.org",
+              "src": "http://legacy-cdn.example-partner.org/banner.js"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-001",
+          "level": "error",
+          "message": {
+            "text": "Third-party checkout script from `cdn.example-widgets.net` lacks a Subresource Integrity (`integrity=sha384-...`) hash. Fix: Remove non-essential scripts from donation pages, or pin `https://cdn.example-widgets.net/counter-v2.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> https://cdn.example-widgets.net/counter-v2.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Remove non-essential scripts from donation pages, or pin `https://cdn.example-widgets.net/counter-v2.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`.",
+            "evidence": {
+              "host": "cdn.example-widgets.net",
+              "src": "https://cdn.example-widgets.net/counter-v2.js"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-001",
+          "level": "error",
+          "message": {
+            "text": "Third-party checkout script from `connect.facebook.net` lacks a Subresource Integrity (`integrity=sha384-...`) hash. Fix: Remove non-essential scripts from donation pages, or pin `https://connect.facebook.net/en_US/fbevents.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> https://connect.facebook.net/en_US/fbevents.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Remove non-essential scripts from donation pages, or pin `https://connect.facebook.net/en_US/fbevents.js` with `integrity=\"sha384-...\" crossorigin=\"anonymous\"` and track it in `donor-shield.lock.json`.",
+            "evidence": {
+              "host": "connect.facebook.net",
+              "src": "https://connect.facebook.net/en_US/fbevents.js"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-002",
+          "level": "error",
+          "message": {
+            "text": "Unauthorized third-party script host `legacy-cdn.example-partner.org` detected on payment page (not in PCI-DSS v4.0 Req 6.4.3 inventory). Fix: Audit whether this script is required for donation processing; remove marketing trackers from checkout pages."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> http://legacy-cdn.example-partner.org/banner.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Audit whether this script is required for donation processing; remove marketing trackers from checkout pages.",
+            "evidence": {
+              "unauthorized_host": "legacy-cdn.example-partner.org"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-002",
+          "level": "error",
+          "message": {
+            "text": "Unauthorized third-party script host `cdn.example-widgets.net` detected on payment page (not in PCI-DSS v4.0 Req 6.4.3 inventory). Fix: Audit whether this script is required for donation processing; remove marketing trackers from checkout pages."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> https://cdn.example-widgets.net/counter-v2.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Audit whether this script is required for donation processing; remove marketing trackers from checkout pages.",
+            "evidence": {
+              "unauthorized_host": "cdn.example-widgets.net"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-PCI-002",
+          "level": "error",
+          "message": {
+            "text": "Unauthorized third-party script host `connect.facebook.net` detected on payment page (not in PCI-DSS v4.0 Req 6.4.3 inventory). Fix: Audit whether this script is required for donation processing; remove marketing trackers from checkout pages."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://donate.example-relief.org/emergency -> https://connect.facebook.net/en_US/fbevents.js"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "high",
+            "remediation": "Audit whether this script is required for donation processing; remove marketing trackers from checkout pages.",
+            "evidence": {
+              "unauthorized_host": "connect.facebook.net"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-AI-006",
+          "level": "warning",
+          "message": {
+            "text": "Unpinned floating model alias(es) detected: gpt-4o-latest. Fix: Pin an exact dated model snapshot ID and record it in `donor-shield.lock.json` so upstream silent model swaps fail CI/clinic checks."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/sample_ngo_ai_workflow.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "remediation": "Pin an exact dated model snapshot ID and record it in `donor-shield.lock.json` so upstream silent model swaps fail CI/clinic checks.",
+            "evidence": {
+              "floating_models": [
+                "gpt-4o-latest"
+              ]
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-002",
+          "level": "warning",
+          "message": {
+            "text": "Third-party telemetry/ad dependency `campaign-retargeting-pixel` (https://connect.facebook.net/en_US/fbevents.js) exposes humanitarian visitor or donor metadata. Fix: Remove ad pixels from donation checkout and beneficiary intake pages; replace with self-hosted, cookieless analytics or server-side aggregates."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/campaign-retargeting-pixel"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "remediation": "Remove ad pixels from donation checkout and beneficiary intake pages; replace with self-hosted, cookieless analytics or server-side aggregates.",
+            "evidence": {
+              "tracker": "campaign-retargeting-pixel",
+              "endpoint": "https://connect.facebook.net/en_US/fbevents.js"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-003",
+          "level": "warning",
+          "message": {
+            "text": "Mapped dependency `authoritative-dns` (Single Registrar DNS) has no active continuous audit or lockfile verification. Fix: Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/authoritative-dns"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "remediation": "Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer.",
+            "evidence": {
+              "provider": "Single Registrar DNS",
+              "role": "dns"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-003",
+          "level": "warning",
+          "message": {
+            "text": "Mapped dependency `primary-donation-gateway` (Stripe + WooCommerce) has no active continuous audit or lockfile verification. Fix: Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/primary-donation-gateway"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "medium",
+            "remediation": "Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer.",
+            "evidence": {
+              "provider": "Stripe + WooCommerce",
+              "role": "payment"
+            }
+          }
+        },
+        {
+          "ruleId": "DSC-EUQ-003",
+          "level": "note",
+          "message": {
+            "text": "Mapped dependency `campaign-retargeting-pixel` (Meta Pixel) has no active continuous audit or lockfile verification. Fix: Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sample_euqda_manifest.json::Example Border Relief Collective (Anonymized)/campaign-retargeting-pixel"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "low",
+            "remediation": "Enroll this endpoint or config into weekly `donor-shield` SARIF checks and assign a local volunteer clinic maintainer.",
+            "evidence": {
+              "provider": "Meta Pixel",
+              "role": "marketing"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
